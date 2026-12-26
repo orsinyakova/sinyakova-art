@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#969599"/><stop offset=".025" stop-color="#39393a"/><stop offset=".94" stop-color="#141415"/><stop offset="1" stop-color="#69686a"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#39393d"/><stop offset=".004" stop-color="#b5b4b8"/><stop offset=".014" stop-color="#ededee"/><stop offset=".025" stop-color="#a7a6aa"/><stop offset=".047" stop-color="#babbbf"/><stop offset=".16" stop-color="#d5d6da"/><stop offset=".46" stop-color="#cacbd0"/><stop offset=".72" stop-color="#c5c6cb"/><stop offset=".93" stop-color="#d5d4d8"/><stop offset=".975" stop-color="#adadb0"/><stop offset=".988" stop-color="#ededee"/><stop offset=".997" stop-color="#b5b4b7"/><stop offset="1" stop-color="#535356"/>
+    </linearGradient>
+    <linearGradient id="underside" x2="0" y2="1">
+      <stop stop-color="#868589"/><stop offset=".25" stop-color="#818084"/><stop offset=".6" stop-color="#626367"/><stop offset=".93" stop-color="#2a2a2e"/><stop offset="1" stop-color="#17181a"/>
+    </linearGradient>
+    <linearGradient id="groove">
+      <stop stop-color="#363639"/><stop offset=".05" stop-color="#86858a"/><stop offset=".17" stop-color="#a5a6ab"/><stop offset=".5" stop-color="#b0b1b6"/><stop offset=".83" stop-color="#a5a6ab"/><stop offset=".95" stop-color="#86858a"/><stop offset="1" stop-color="#363639"/>
+    </linearGradient>
+  </defs>
+  <rect x="94" y="0" width="812" height="552" rx="26" fill="url(#frame)"/>
+  <rect x="96" y="2" width="808" height="548" rx="24" fill="#060607" stroke="#18181a"/>
+  <circle cx="500" cy="12.5" r="3" fill="#141415"/><circle cx="500" cy="12.5" r="1.25" fill="#202735"/>
+  <path fill="url(#underside)" d="M0 556H1000Q969 570 905 570H95Q31 570 0 556"/>
+  <path fill="url(#edge)" d="M0 540.5H1000V557H0Z"/>
+  <path fill="url(#groove)" d="M430 540.5H570Q569 551.5 558 551.5H442Q431 551.5 430 540.5"/>
+  <path fill="none" stroke="#eee" d="M430 541Q431 552 442 552H558Q569 552 570 541" opacity=".6"/>
+  <path fill="none" stroke="#fff" opacity=".3" d="M0 541H430M570 541H1000"/>
+</svg>

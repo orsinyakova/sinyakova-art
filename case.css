@@ -1,0 +1,179 @@
+.case-header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+}
+.case-header nav, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 24px;
+}
+a:hover { text-decoration: underline; text-underline-offset: .18em; }
+footer { padding-block: 96px 48px; }
+footer a:last-child { white-space: nowrap; }
+
+.project {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px var(--gutter);
+  padding-top: 80px;
+  overflow-anchor: none;
+}
+.summary {
+  grid-column: span 3;
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 960px) and (min-height: 640px) {
+  .summary { position: sticky; top: 96px; }
+}
+h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.subtitle { margin-top: 4px; }
+.subtitle, dd { color: rgb(25 25 25 / 63%); }
+.story { max-width: 38ch; text-wrap: pretty; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px var(--gutter);
+  margin: 0;
+  font-size: 12px;
+}
+dd { margin: 8px 0 0; }
+dd a { display: inline-block; }
+.gallery {
+  grid-column: 4 / -1;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+figure { position: relative; }
+figure[id] { scroll-margin-top: 80px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+figure img, video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mobile-views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  background: var(--surface);
+  gap: 4%;
+  padding: 8%;
+}
+.jersey-model {
+  display: grid;
+  align-items: center;
+  padding: 8%;
+  background: var(--surface);
+}
+.pair > video { height: 100%; object-fit: cover; }
+.comparison { display: flex; flex-direction: column; }
+.comparison figcaption { order: -1; margin: 24px 0 16px; }
+/* The two portraits share one source image with a black divider. */
+.hedonism-fit { grid-template-columns: minmax(0, 750fr) minmax(0, 710fr); }
+.hedonism-fit img { object-fit: cover; }
+.hedonism-fit img:first-child { aspect-ratio: 750 / 1067; object-position: left; }
+.hedonism-fit img:nth-child(2) { aspect-ratio: 710 / 1067; object-position: right; }
+.gallery button {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.enlarge { inset: 0; }
+.gallery button.playback {
+  bottom: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 1;
+}
+.playback::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: var(--paper);
+  border-radius: var(--radius-default);
+  opacity: .9;
+}
+.playback::after {
+  content: "";
+  display: block;
+  position: relative;
+  margin: auto;
+  width: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid var(--ink);
+}
+.playback.playing::after {
+  border-block: none;
+  border-inline: 2px solid var(--ink);
+  height: 12px;
+  width: 5px;
+}
+
+@media (min-width: 960px) {
+  .expanded .gallery, .expanded .summary { grid-column: 1 / -1; }
+  .expanded .summary {
+    position: static;
+    grid-template-columns: 1fr auto;
+  }
+  .expanded .story, .expanded .facts > div:nth-child(n+3) { display: none; }
+  .expanded .enlarge { cursor: zoom-out; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .summary { grid-column: span 4; }
+  .gallery { grid-column: 5 / -1; }
+}
+@media (max-width: 959px) {
+  .summary, .gallery { grid-column: 1 / -1; }
+  .summary { gap: 32px; }
+  .story { max-width: 52ch; }
+  .facts { max-width: 420px; }
+  .enlarge { display: none; }
+}
+@media (max-width: 740px) {
+  .case-header nav { padding-block: 4px; }
+  .case-header a, footer a, .facts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .project { padding-top: 32px; gap: 32px; }
+  .summary { gap: 24px; }
+  .facts { gap: 16px; }
+  .facts a { margin-block: -12px; overflow-wrap: anywhere; }
+  h1 { font-size: 20px; }
+  .gallery, .pair { gap: 8px; }
+  .mobile-views { gap: 2%; padding: 6% 4%; }
+  footer { padding-block: 24px max(16px, env(safe-area-inset-bottom)); gap: 0 16px; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero video { view-transition-name: pesduke-screen; }
+  .rebellion-cover { view-transition-name: rebellion-cover; }
+  .passage-cover { view-transition-name: passage-cover; }
+  .cream-cover { view-transition-name: cream-cover; }
+  .kontur-cover { view-transition-name: kontur-cover; }
+  .kavkaz-cover { view-transition-name: kavkaz-cover; }
+  .booklet-cover { view-transition-name: booklet-cover; }
+  .equicenter-cover { view-transition-name: equicenter-cover; }
+  .power-cover { view-transition-name: power-cover; }
+  .purple-cover { view-transition-name: purple-cover; }
+  .kolpa-cover { view-transition-name: kolpa-cover; }
+  .koleso-cover { view-transition-name: koleso-cover; }
+  .chalavek-cover { view-transition-name: chalavek-cover; }
+  .hedonism-cover { view-transition-name: hedonism-cover; }
+}

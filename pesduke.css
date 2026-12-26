@@ -1,0 +1,25 @@
+video { aspect-ratio: 3 / 2; background: var(--surface); }
+.identity div {
+  aspect-ratio: 1.12;
+  display: grid;
+  place-items: center;
+  background: #f7f6f1;
+}
+.identity div + div { background: #234c34; }
+.identity img { width: 42%; }
+.identity div + div img { width: 68%; }
+.screens, .stories {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8%;
+  gap: 4%;
+}
+.screens { background: #234c34; }
+.screens img { aspect-ratio: 780 / 1688; }
+.stories { background: #f5e4d8; }
+.stories img { aspect-ratio: 9 / 16; }
+
+@media (max-width: 740px) {
+  .screens, .stories { padding: 6% 4%; gap: 2%; }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="icon" href="data:," />
+    <title>Контур — сайт строительной компании · Ольга Синякова</title>
+    <link rel="stylesheet" href="portfolio.css" />
+    <link rel="stylesheet" href="case.css" />
+    <script defer src="case.js"></script>
+    <script defer src="case-video.js"></script>
+  </head>
+  <body>
+    <header class="case-header">
+      <nav class="os-inner" aria-label="Портфолио">
+        <a href="./">Ольга Синякова</a>
+        <a href="./#projects">← Все проекты</a>
+      </nav>
+    </header>
+
+    <main class="os-inner project">
+      <div class="summary">
+        <div>
+          <h1>Контур</h1>
+          <p class="subtitle">Сайт строительной компании</p>
+        </div>
+        <p class="story">Перед тем как выбрать подрядчика, будущие владельцы хотят увидеть готовый дом. Я вынесла запись на просмотр на первый экран. Дальше показала проекты с площадью и ценой, а на фотографиях стройки отметила детали, по которым можно оценить качество работ.</p>
+        <dl class="facts">
+          <div>
+            <dt>Моя роль</dt>
+            <dd>Веб-дизайнер</dd>
+          </div>
+          <div>
+            <dt>Заказчик</dt>
+            <dd>Компания «Контур»</dd>
+          </div>
+          <div>
+            <dt>Что сделала</dt>
+            <dd>Дизайн в Figma<br />Адаптивная вёрстка<br />Подготовка изображений</dd>
+          </div>
+          <div>
+            <dt>Проект</dt>
+            <dd>Лендинг</dd>
+          </div>
+        </dl>
+      </div>
+
+      <section class="gallery" aria-label="Контур — сайт строительной компании">
+        <figure>
+          <img class="kontur-cover" src="assets/work/kontur-cover.webp" width="1293" height="845" alt="Первый экран сайта компании «Контур» с приглашением на просмотр дома" />
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/cases/d-projects.jpg" width="1440" height="1345" alt="Карточки проектов домов с площадью и стоимостью" />
+        </figure>
+        <figure class="mobile-views">
+          <img loading="lazy" src="assets/cases/m-hero.png" width="750" height="1560" alt="Запись на просмотр с телефона" />
+          <img loading="lazy" src="assets/cases/m-projects.png" width="750" height="1560" alt="Каталог домов" />
+          <img loading="lazy" src="assets/cases/m-calc.png" width="750" height="1560" alt="Запрос расчёта стоимости" />
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/cases/d-details.jpg" width="1440" height="1172" alt="Кладка стен и стропильная система с пояснениями" />
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" width="960" height="542"
+            poster="assets/work/kontur-scroll-poster.webp" src="assets/work/kontur-scroll.mp4"
+            aria-label="Прокрутка сайта от первого экрана до формы расчёта"></video>
+          <button type="button" class="playback" aria-label="Воспроизвести видео" hidden></button>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/cases/kontur.png" width="1426" height="1103" alt="Лендинг «Контур» на ноутбуке среди бетонных блоков" />
+        </figure>
+      </section>
+    </main>
+    <footer class="os-inner">
+      <a href="https://t.me/olkostt?text=Оля,%20здравствуйте!%20Хочу%20обсудить%20разработку%20лендинга." target="_blank" rel="noopener noreferrer">Обсудить похожий проект ↗</a>
+      <a href="./#projects">Все проекты ↗</a>
+    </footer>
+  </body>
+</html>
