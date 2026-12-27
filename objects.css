@@ -213,7 +213,7 @@ a.piece { text-align: center; }
     width: var(--thumb);
     scroll-snap-align: center;
   }
-  .piece.laptop { --thumb: min(72vw, 640px, var(--thumb-height) * 1.75); }
+  .piece.laptop { --thumb: min(66vw, 640px, var(--thumb-height) * 1.75); }
   .piece.ipad { --thumb: min(68vw, 520px, var(--thumb-height) * 1.44); }
   /* Let the first and last visible projects reach the same center as the rest. */
   .piece:nth-child(1 of :not([hidden])) { margin-left: calc((100vw - var(--thumb)) / 2); }
@@ -465,7 +465,7 @@ a.piece { text-align: center; }
   .os03-header { --intro: var(--start, 1); height: 0; z-index: 10; }
   .os03-header .os-inner {
     position: fixed;
-    inset: calc(var(--rest) * .8 * var(--intro, 1)) 0 auto;
+    inset: calc(min(16px, var(--rest)) * var(--intro)) 0 auto;
     height: var(--bar);
     padding-block: 0;
     display: flex;
@@ -521,20 +521,20 @@ a.piece { text-align: center; }
     display: grid;
     place-items: center;
     justify-self: center;
-    width: 170px;
-    height: 49px;
+    width: 150px;
+    height: 48px;
     border-radius: 999px;
     background: var(--ink);
     color: var(--paper);
     font-size: 16px;
   }
   #projects {
+    grid-template-rows: auto 1fr auto;
     min-height: 100svh;
-    padding-top: calc(72px + var(--rest) * .8);
+    padding-top: clamp(80px, 20svh - 22px, 192px);
   }
   .toolbar {
     grid-template-columns: 1fr;
-    row-gap: 16px;
     padding-block: 8px calc(var(--rest) + var(--bottom));
   }
   .category-picker {
@@ -602,8 +602,8 @@ a.piece { text-align: center; }
 @media (max-width: 1023px) and (max-height: 500px) {
   .os03-header nav { padding-top: 8px; }
   #projects { padding-top: var(--bar); }
-  .exhibit { --thumb-height: max(98px, 100svh - 262px); min-height: 176px; }
-  .toolbar { row-gap: 4px; padding-block: 0 var(--bottom); }
+  .exhibit { --thumb-height: max(98px, 100svh - 262px); min-height: 144px; }
+  .toolbar { padding-block: 0 var(--bottom); }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   .os03-header nav { transition: clip-path .4s cubic-bezier(.4,0,.2,1), visibility .4s; }

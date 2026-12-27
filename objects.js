@@ -236,6 +236,30 @@
     else if (reloading) strip.scrollLeft = 0;
   });
 
+  // Hint at horizontal swiping without changing the saved scroll position.
+  function hintSwipe() {
+    if (!narrow.matches || reduced.matches || location.hash || scrollY || strip.scrollLeft ||
+        history.state?.gallery || performance.getEntriesByType("navigation")[0]?.type !== "navigate") return;
+    try {
+      if (sessionStorage.getItem("swipe-hint")) return;
+      sessionStorage.setItem("swipe-hint", "shown");
+    } catch { /* The hint also works when storage is disabled. */ }
+
+    const hint = strip.querySelector(".shelf").animate([
+      { transform: "translateX(0)", easing: "ease-in-out" },
+      { transform: "translateX(max(-8vw, -36px))", offset: .42, easing: "ease-in-out" },
+      { transform: "translateX(0)" },
+    ], { delay: 500, duration: 920 });
+    const controller = new AbortController();
+    const cancel = () => hint.cancel();
+    for (const event of ["pointerdown", "keydown", "scroll", "resize", "pagehide"]) {
+      window.addEventListener(event, cancel, { capture: true, passive: true, signal: controller.signal });
+    }
+    reduced.addEventListener("change", cancel, { signal: controller.signal });
+    hint.onfinish = hint.oncancel = () => controller.abort();
+  }
+  hintSwipe();
+
   items.forEach(item => {
     item.addEventListener("pointermove", (e) => {
       // Scrolling can move another object under a stationary cursor.

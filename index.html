@@ -8,8 +8,8 @@
     <title>Ольга Синякова — веб- и графический дизайнер</title>
     <link rel="stylesheet" href="portfolio.css" />
     <script defer src="page.js?v=mobile-about"></script>
-    <link rel="stylesheet" href="objects.css?v=mobile-menu-3" />
-    <script defer src="objects.js?v=mobile-menu-3"></script>
+    <link rel="stylesheet" href="objects.css?v=mobile-gallery-1" />
+    <script defer src="objects.js?v=mobile-gallery-1"></script>
   </head>
   <body>
     <header id="top" class="os03-header">
@@ -33,6 +33,10 @@
 
     <main>
       <section id="projects" aria-roledescription="карусель" aria-labelledby="gallery-title">
+        <label class="category-picker">
+          <span aria-hidden="true"></span>
+          <select aria-label="Категория проектов" aria-controls="project-strip" autocomplete="off"></select>
+        </label>
         <div class="exhibit">
           <div id="project-strip" class="strip" role="group" aria-label="Проекты. Перетаскивайте мышью, листайте пальцем или стрелками клавиатуры.">
             <div class="shelf">
@@ -92,10 +96,6 @@
             <button type="button" data-filter="merch" aria-controls="project-strip" aria-pressed="false">Мерч</button>
             <button type="button" data-filter="graphics" aria-controls="project-strip" aria-pressed="false">Графический дизайн</button>
           </div>
-          <label class="category-picker">
-            <span aria-hidden="true"></span>
-            <select aria-label="Категория проектов" aria-controls="project-strip" autocomplete="off"></select>
-          </label>
           <a class="contact" href="https://t.me/olkostt" rel="noopener noreferrer" target="_blank">
             <span class="desktop-only">Обсудить проект ↗</span><span class="mobile-only">Обсудить</span>
           </a>
