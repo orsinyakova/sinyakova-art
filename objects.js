@@ -98,6 +98,11 @@
   alignMobileHeader();
 
   const filters = [...document.querySelectorAll(".project-filters button")];
+  const picker = document.querySelector(".category-picker select");
+  const pickerLabel = document.querySelector(".category-picker span");
+  for (const button of filters) picker.add(new Option(button.textContent, button.dataset.filter));
+  pickerLabel.textContent = picker.selectedOptions[0].textContent;
+  picker.addEventListener("change", () => filterProjects(picker.value));
   let visible = items.filter(item => !item.hidden);
   let category = "featured";
   let transition = 0;
@@ -127,7 +132,7 @@
     offer.querySelector('.offer-links a[href^="https://t.me/"]').href = telegramDraft("Меня интересует услуга «" + title + "».");
   }
 
-  // On phones, label the item closest to the middle after a swipe.
+  // On phones, highlight the project closest to the center.
   function labelNearest() {
     if (!narrow.matches || drag) return;
     const center = strip.scrollLeft + strip.clientWidth / 2;
@@ -144,6 +149,8 @@
 
   function showCategory(value, position) {
     category = value;
+    picker.value = value;
+    pickerLabel.textContent = picker.selectedOptions[0].textContent;
     highlight();
     for (const button of filters) {
       button.setAttribute("aria-pressed", String(button.dataset.filter === value));

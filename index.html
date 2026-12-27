@@ -8,8 +8,8 @@
     <title>Ольга Синякова — веб- и графический дизайнер</title>
     <link rel="stylesheet" href="portfolio.css" />
     <script defer src="page.js"></script>
-    <link rel="stylesheet" href="objects.css" />
-    <script defer src="objects.js"></script>
+    <link rel="stylesheet" href="objects.css?v=mobile-menu-2" />
+    <script defer src="objects.js?v=mobile-menu-2"></script>
   </head>
   <body>
     <header id="top" class="os03-header">
@@ -91,6 +91,10 @@
             <button type="button" data-filter="merch" aria-controls="project-strip" aria-pressed="false">Мерч</button>
             <button type="button" data-filter="graphics" aria-controls="project-strip" aria-pressed="false">Графический дизайн</button>
           </div>
+          <label class="category-picker">
+            <span aria-hidden="true"></span>
+            <select aria-label="Категория проектов" aria-controls="project-strip" autocomplete="off"></select>
+          </label>
           <a class="contact" href="https://t.me/olkostt" rel="noopener noreferrer" target="_blank"
             >Обсудить проект ↗</a
           >
