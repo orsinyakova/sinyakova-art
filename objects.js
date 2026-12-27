@@ -48,10 +48,7 @@
 
   const narrow = matchMedia("(max-width: 1023px)");
   const header = document.querySelector(".os03-header");
-  const menuToggle = header.querySelector(".mobile-toggle");
-  const nav = header.querySelector("nav");
   const about = document.querySelector("#about");
-  const content = [document.querySelector("main"), document.querySelector("footer")];
 
   function alignMobileHeader() {
     if (!narrow.matches) return;
@@ -61,35 +58,12 @@
     header.classList.toggle("on-about", rect.top <= 48 && rect.bottom > 49);
   }
 
-  function setMenu(open) {
-    header.classList.toggle("menu-open", open);
-    menuToggle.textContent = open ? "Закрыть" : "Меню";
-    menuToggle.setAttribute("aria-expanded", String(open));
-    for (const section of content) section.inert = open;
-    nav.inert = narrow.matches && !open;
-    if (open) nav.scrollTop = 0;
-  }
-
-  menuToggle.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
-  header.addEventListener("click", event => {
-    if (header.classList.contains("menu-open") && event.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && header.classList.contains("menu-open")) {
-      setMenu(false);
-      menuToggle.focus({ preventScroll: true });
-    }
-  });
-  narrow.addEventListener("change", () => {
-    setMenu(false);
-    alignMobileHeader();
-  });
+  narrow.addEventListener("change", alignMobileHeader);
   window.addEventListener("scroll", alignMobileHeader, { passive: true });
   window.addEventListener("resize", alignMobileHeader);
   window.addEventListener("pageshow", alignMobileHeader);
   reduced.addEventListener("change", alignMobileHeader);
   new ResizeObserver(alignMobileHeader).observe(document.querySelector("main"));
-  setMenu(false);
   alignMobileHeader();
 
   const filters = [...document.querySelectorAll(".project-filters button")];
