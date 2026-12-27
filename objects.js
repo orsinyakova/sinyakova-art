@@ -51,19 +51,14 @@
   const menuToggle = header.querySelector(".mobile-toggle");
   const nav = header.querySelector("nav");
   const about = document.querySelector("#about");
-  const contact = document.querySelector("#contact");
   const content = [document.querySelector("main"), document.querySelector("footer")];
 
   function alignMobileHeader() {
     if (!narrow.matches) return;
     const progress = Math.min(1, Math.max(0, scrollY / 144));
     const rect = about.getBoundingClientRect();
-    const lowerEdge = innerHeight - 80;
     header.style.setProperty("--start", reduced.matches ? Number(scrollY <= 0) : 1 - progress);
     header.classList.toggle("on-about", rect.top <= 48 && rect.bottom > 49);
-    header.classList.toggle("over-content", rect.top <= lowerEdge);
-    header.classList.toggle("over-about", rect.top <= lowerEdge && rect.bottom > lowerEdge);
-    header.classList.toggle("at-contact", contact.getBoundingClientRect().top < innerHeight);
   }
 
   function setMenu(open) {

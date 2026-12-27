@@ -79,8 +79,9 @@
 (function () {
   const section = document.querySelector(".os03-about");
   const line = section && section.querySelector("p");
-  if (!line || line.querySelector(".os-word") || !matchMedia("(min-width:1024px)").matches) return;
+  if (!line || line.querySelector(".os-word")) return;
   const revealByTop = section.hasAttribute("data-reveal-by-top");
+  if (!revealByTop && !matchMedia("(min-width:1024px)").matches) return;
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   if (reduced.matches) return;
   const tokens = line.textContent.split(/([ \n\t]+)/);
@@ -105,11 +106,15 @@
   function render() {
     frame = 0;
     const b = line.getBoundingClientRect();
-    const start = innerHeight * 0.84;
+    let start = innerHeight * 0.84;
+    let distance = innerHeight * 0.64 + b.height * 0.36;
     // Keep the entire introduction readable when arriving at its menu anchor.
-    const distance = revealByTop
-      ? Math.max(1, start - (b.top - section.getBoundingClientRect().top))
-      : innerHeight * 0.64 + b.height * 0.36;
+    if (revealByTop) {
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const end = b.top - section.getBoundingClientRect().top + inset;
+      start = Math.max(start, end + innerHeight * 0.25);
+      distance = start - end;
+    }
     const progress = reduced.matches
       ? 1
       : Math.max(0, Math.min(1, (start - b.top) / distance));
