@@ -47,6 +47,56 @@
   }
 
   const narrow = matchMedia("(max-width: 1023px)");
+  const header = document.querySelector(".os03-header");
+  const menuToggle = header.querySelector(".mobile-toggle");
+  const nav = header.querySelector("nav");
+  const about = document.querySelector("#about");
+  const contact = document.querySelector("#contact");
+  const content = [document.querySelector("main"), document.querySelector("footer")];
+
+  function alignMobileHeader() {
+    if (!narrow.matches) return;
+    const progress = Math.min(1, Math.max(0, scrollY / 144));
+    const rect = about.getBoundingClientRect();
+    const lowerEdge = innerHeight - 80;
+    header.style.setProperty("--start", reduced.matches ? Number(scrollY <= 0) : 1 - progress);
+    header.classList.toggle("on-about", rect.top <= 48 && rect.bottom > 49);
+    header.classList.toggle("over-content", rect.top <= lowerEdge);
+    header.classList.toggle("over-about", rect.top <= lowerEdge && rect.bottom > lowerEdge);
+    header.classList.toggle("at-contact", contact.getBoundingClientRect().top < innerHeight);
+  }
+
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuToggle.textContent = open ? "Закрыть" : "Меню";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    for (const section of content) section.inert = open;
+    nav.inert = narrow.matches && !open;
+    if (open) nav.scrollTop = 0;
+  }
+
+  menuToggle.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  header.addEventListener("click", event => {
+    if (header.classList.contains("menu-open") && event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false);
+      menuToggle.focus({ preventScroll: true });
+    }
+  });
+  narrow.addEventListener("change", () => {
+    setMenu(false);
+    alignMobileHeader();
+  });
+  window.addEventListener("scroll", alignMobileHeader, { passive: true });
+  window.addEventListener("resize", alignMobileHeader);
+  window.addEventListener("pageshow", alignMobileHeader);
+  reduced.addEventListener("change", alignMobileHeader);
+  new ResizeObserver(alignMobileHeader).observe(document.querySelector("main"));
+  setMenu(false);
+  alignMobileHeader();
+
   const filters = [...document.querySelectorAll(".project-filters button")];
   let visible = items.filter(item => !item.hidden);
   let category = "featured";

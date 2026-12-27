@@ -15,15 +15,18 @@
     <header id="top" class="os03-header">
       <div class="os-inner">
         <h1><a class="home-link" href="./">Ольга Синякова</a> <span class="specialty">Веб- и графический дизайнер</span></h1>
-        <nav aria-label="Основное меню">
+        <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="main-nav">Меню</button>
+        <nav id="main-nav" aria-label="Основное меню">
           <a href="#projects">Проекты</a>
           <a href="#services">Услуги и цены</a>
           <a href="#about">Обо мне</a>
+          <a class="mobile-only" href="#why">Почему я?</a>
           <a href="#process">Как работаю</a>
+          <a class="mobile-only" href="#contact">Контакты</a>
         </nav>
-        <a class="os-telegram" href="https://t.me/olkostt" rel="noopener noreferrer" target="_blank"
-          >Telegram ↗</a
-        >
+        <a class="os-telegram" href="https://t.me/olkostt" rel="noopener noreferrer" target="_blank">
+          <span class="desktop-only">Telegram ↗</span><span class="mobile-only">Обсудить</span>
+        </a>
       </div>
     </header>
 
