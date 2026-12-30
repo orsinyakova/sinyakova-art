@@ -184,6 +184,13 @@
   }
   function restoreGallery() {
     let saved = history.state?.gallery;
+    // Old portfolio links open the corresponding category on the first visit.
+    const entry = filters.find(button => location.hash === "#projects-" + button.dataset.filter);
+    if (!saved && entry) {
+      showCategory(entry.dataset.filter);
+      history.replaceState(history.state, "", location.pathname + location.search);
+      return;
+    }
     if (!saved && location.hash === "#projects" && document.referrer) {
       try {
         const last = JSON.parse(sessionStorage.getItem("project-gallery"));
